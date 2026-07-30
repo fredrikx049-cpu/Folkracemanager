@@ -1,83 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#171717" />
-  <title>Folkrace Simulator</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Folkrace Manager Demo</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="app">
-    <section id="menu" class="panel">
-      <div class="badge">SVENSK FOLKRACE</div>
-      <h1>Folkrace<br><span>Simulator</span></h1>
-      <p>Kör tre varv på grusbanan. Tackla konkurrenterna, undvik däcken och håll bilen hel.</p>
+<header>
+  <div>
+    <small>GNAGAREDALEN-INSPIRERAD DEMO</small>
+    <h1>Folkrace Manager</h1>
+  </div>
+  <button id="reset">Starta om</button>
+</header>
 
-      <div class="setup">
-        <label>
-          Bil
-          <select id="carSelect">
-            <option value="volvo">Volvo 240 – stabil</option>
-            <option value="saab">Saab 99 – snabb</option>
-            <option value="lada">Lada – tålig</option>
-          </select>
-        </label>
-        <label>
-          Svårighet
-          <select id="difficulty">
-            <option value="easy">Nybörjare</option>
-            <option value="normal" selected>Klubbförare</option>
-            <option value="hard">Finalheat</option>
-          </select>
-        </label>
+<main>
+  <section class="hero">
+    <img src="assets/race1.jpg" alt="">
+    <div class="heroText">
+      <span>6 BILAR • 3 VARV • AI-KÖRNING</span>
+      <h2>Vimmerby Heat 1</h2>
+      <p>Du är teamchef. Förarna kör själva.</p>
+    </div>
+  </section>
+
+  <section class="dashboard">
+    <div><label>Kassa</label><b id="money">30 000 kr</b></div>
+    <div><label>Din bil</label><b>Grön 240 #53</b></div>
+    <div><label>Skick</label><b id="condition">82%</b></div>
+    <div><label>Placering</label><b id="position">–</b></div>
+  </section>
+
+  <section class="raceCard">
+    <div class="raceTop">
+      <div>
+        <small>LIVE</small>
+        <h2 id="status">Redo för start</h2>
       </div>
+      <button id="start">Starta heat</button>
+    </div>
+    <canvas id="race" width="900" height="560"></canvas>
+    <div class="raceFooter">
+      <span id="lap">Varv 0/3</span>
+      <span id="leader">Ledare: –</span>
+    </div>
+  </section>
 
-      <button id="startBtn" class="primary">STARTA HEAT</button>
-      <div class="tips">Mobil: använd knapparna. Dator: WASD eller piltangenter.</div>
-    </section>
+  <section class="twoCol">
+    <div class="panel">
+      <h2>Startfält</h2>
+      <div id="standings"></div>
+    </div>
+    <div class="panel">
+      <h2>Racekontroll</h2>
+      <div id="log"><p>Sex bilar står klara på startplattan.</p></div>
+    </div>
+  </section>
 
-    <section id="gameWrap" class="hidden">
-      <canvas id="game" width="1280" height="720"></canvas>
+  <section class="manager">
+    <h2>Managerbeslut före nästa heat</h2>
+    <div class="cards">
+      <button data-action="repair"><b>Reparera bilen</b><span>−2 500 kr, +20% skick</span></button>
+      <button data-action="engine"><b>Trimma motorn</b><span>−4 000 kr, högre toppfart</span></button>
+      <button data-action="tires"><b>Nya grusdäck</b><span>−2 000 kr, bättre kurvgrepp</span></button>
+    </div>
+  </section>
+</main>
 
-      <div id="hud">
-        <div><small>PLACERING</small><strong id="position">1 / 6</strong></div>
-        <div><small>VARV</small><strong id="lap">1 / 3</strong></div>
-        <div><small>FART</small><strong><span id="speed">0</span> km/h</strong></div>
-        <div><small>SKADA</small><strong id="damage">0%</strong></div>
-      </div>
-
-      <div id="countdown"></div>
-      <div id="message" class="hidden"></div>
-
-      <div id="touchControls">
-        <div class="steer">
-          <button data-key="left">◀</button>
-          <button data-key="right">▶</button>
-        </div>
-        <div class="pedals">
-          <button class="brake" data-key="brake">BROMS</button>
-          <button class="gas" data-key="gas">GAS</button>
-        </div>
-      </div>
-
-      <button id="pauseBtn" aria-label="Paus">Ⅱ</button>
-    </section>
-
-    <section id="result" class="panel hidden">
-      <div class="badge">HEAT KLART</div>
-      <h2 id="resultTitle">Målgång!</h2>
-      <div class="resultGrid">
-        <div><small>Placering</small><strong id="finalPosition">1:a</strong></div>
-        <div><small>Tid</small><strong id="finalTime">00:00</strong></div>
-        <div><small>Skada</small><strong id="finalDamage">0%</strong></div>
-      </div>
-      <p id="resultText"></p>
-      <button id="restartBtn" class="primary">KÖR IGEN</button>
-      <button id="menuBtn" class="secondary">TILL MENYN</button>
-    </section>
-  </main>
-
-  <script src="game.js"></script>
+<div id="toast"></div>
+<script src="game.js"></script>
 </body>
 </html>
