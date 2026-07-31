@@ -77,6 +77,44 @@ background:radial-gradient(circle,#fff 0 8%,#ffcf3d 18%,#ff6b00 42%,transparent 
 .countPulse{animation:countPulse .7s ease}
 @keyframes countPulse{0%{transform:scale(.55);opacity:.15}70%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
 
+
+/* Dödsanimationer */
+#enemyFigure.dead{
+  animation:enemyFall 1.15s cubic-bezier(.2,.75,.25,1) forwards !important;
+  transform-origin:50% 92%;
+}
+#playerFigure.dead{
+  animation:playerFall 1.2s cubic-bezier(.2,.75,.25,1) forwards !important;
+  transform-origin:38% 92%;
+}
+@keyframes enemyFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  18%{transform:translateY(-5px) rotate(-5deg)}
+  45%{transform:translate(18px,15px) rotate(28deg)}
+  75%{transform:translate(45px,80px) rotate(72deg)}
+  100%{transform:translate(58px,135px) rotate(88deg);opacity:.92}
+}
+@keyframes playerFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  20%{transform:translateY(-4px) rotate(3deg)}
+  48%{transform:translate(-20px,18px) rotate(-24deg)}
+  78%{transform:translate(-55px,95px) rotate(-70deg)}
+  100%{transform:translate(-72px,155px) rotate(-88deg);opacity:.94}
+}
+.bodyDropDust{
+  position:absolute;z-index:7;width:150px;height:70px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(221,177,112,.55),rgba(176,122,64,.18) 45%,transparent 72%);
+  opacity:0;pointer-events:none;
+}
+.bodyDropDust.enemy{left:57%;bottom:12%}
+.bodyDropDust.player{left:14%;bottom:10%}
+.bodyDropDust.on{animation:dropDust .9s .55s ease-out forwards}
+@keyframes dropDust{
+  0%{opacity:0;transform:scale(.3)}
+  35%{opacity:.8}
+  100%{opacity:0;transform:scale(1.9) translateY(-8px)}
+}
+
 </style>
 </head>
 <body>
@@ -89,6 +127,8 @@ background:radial-gradient(circle,#fff 0 8%,#ffcf3d 18%,#ff6b00 42%,transparent 
   <div class="handGlow" id="handGlow"></div>
   <div class="bulletTrail" id="bulletTrail"></div>
   <div class="enemyHit" id="enemyHit"></div>
+  <div class="bodyDropDust enemy" id="enemyDust"></div>
+  <div class="bodyDropDust player" id="playerDust"></div>
   <div class="top">
     <div id="count">3</div>
     <div id="msg">Vänta på signalen...</div>
@@ -126,6 +166,10 @@ background:radial-gradient(circle,#fff 0 8%,#ffcf3d 18%,#ff6b00 42%,transparent 
   const handGlow = document.getElementById('handGlow');
   const bulletTrail = document.getElementById('bulletTrail');
   const enemyHit = document.getElementById('enemyHit');
+  const playerFigure = document.getElementById('playerFigure');
+  const enemyFigure = document.getElementById('enemyFigure');
+  const enemyDust = document.getElementById('enemyDust');
+  const playerDust = document.getElementById('playerDust');
 
   let canDraw = false;
   let ended = false;
@@ -153,7 +197,9 @@ background:radial-gradient(circle,#fff 0 8%,#ffcf3d 18%,#ff6b00 42%,transparent 
     if(ended) return;
     shotFlash(false); vibrate([120,60,120]);
     pFill.style.width='0%'; pText.textContent='0/100';
-    finish(false,'Billy var snabbare. Försök igen.');
+    playerFigure.classList.add('dead');
+    playerDust.classList.remove('on'); void playerDust.offsetWidth; playerDust.classList.add('on');
+    setTimeout(()=>finish(false,'Billy var snabbare. Försök igen.'),950);
   }
   function playerShoots(){
     if(ended) return;
@@ -165,11 +211,15 @@ background:radial-gradient(circle,#fff 0 8%,#ffcf3d 18%,#ff6b00 42%,transparent 
     }
     shotFlash(true); vibrate(90);
     eFill.style.width='0%'; eText.textContent='0/100';
-    finish(true,'Perfekt! Du vann duellen.');
+    enemyFigure.classList.add('dead');
+    enemyDust.classList.remove('on'); void enemyDust.offsetWidth; enemyDust.classList.add('on');
+    setTimeout(()=>finish(true,'Perfekt! Du vann duellen.'),950);
   }
   function start(){
     ended=false; canDraw=false;
     pFill.style.width='100%'; eFill.style.width='100%';
+    playerFigure.classList.remove('dead'); enemyFigure.classList.remove('dead');
+    playerDust.classList.remove('on'); enemyDust.classList.remove('on');
     pText.textContent='100/100'; eText.textContent='100/100';
     restart.style.display='none'; draw.disabled=false; handGlow.classList.remove('ready');
     let n=3; count.textContent=n; msg.textContent='Vänta på signalen...';
