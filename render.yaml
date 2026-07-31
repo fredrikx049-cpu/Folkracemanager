@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nova-motion-ai
+    runtime: node
+    plan: free
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: JSON2VIDEO_API_KEY
+        sync: false
