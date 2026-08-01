@@ -153,3 +153,13 @@ footer p{color:var(--muted)}
   .newsletter form{flex-direction:column}
   .newsletter input{min-width:0;width:100%}
 }
+
+.source-link{
+  display:inline-flex;align-items:center;gap:7px;margin:8px 24px 0;
+  padding:11px 14px;border-radius:10px;background:var(--accent);color:#fff;
+  text-decoration:none;font-weight:800;
+}
+.ai-label{
+  display:inline-block;margin-left:7px;padding:3px 7px;border-radius:999px;
+  background:#e0e7ff;color:#3730a3;font-size:10px;font-weight:900;
+}

@@ -114,10 +114,11 @@ const DEFAULT_ARTICLES = [
 ];
 
 function getArticles() {
+  const automatic = Array.isArray(window.AI_NEWS) ? window.AI_NEWS : [];
   try {
     const saved = localStorage.getItem("on_articles");
-    return saved ? JSON.parse(saved) : DEFAULT_ARTICLES;
+    return saved ? JSON.parse(saved) : [...automatic, ...DEFAULT_ARTICLES];
   } catch {
-    return DEFAULT_ARTICLES;
+    return [...automatic, ...DEFAULT_ARTICLES];
   }
 }

@@ -13,7 +13,7 @@ function articleButton(article, className, headingTag = "h3") {
   button.innerHTML = `
     <img src="${article.image}" alt="" loading="lazy">
     <div class="${className.includes("hero") ? "hero-content" : "content"}">
-      <p class="eyebrow">${article.category}</p>
+      <p class="eyebrow">${article.category}${article.aiSummary ? '<span class="ai-label">AI-SAMMANFATTNING</span>' : ""}</p>
       <${headingTag}>${article.title}</${headingTag}>
       <p>${article.lead}</p>
       <div class="meta">${article.date} • ${article.author}</div>
@@ -56,7 +56,11 @@ function openArticle(article) {
   const image = document.getElementById("articleImage");
   image.src = article.image;
   image.alt = article.title;
-  document.getElementById("articleBody").innerHTML = article.body.map(p => `<p>${p}</p>`).join("");
+  document.getElementById("articleBody").innerHTML =
+    article.body.map(p => `<p>${p}</p>`).join("") +
+    (article.sourceUrl
+      ? `<a class="source-link" href="${article.sourceUrl}" target="_blank" rel="noopener noreferrer">Läs originalartikeln ↗</a>`
+      : "");
   articleDialog.showModal();
 }
 document.getElementById("closeArticle").addEventListener("click", () => articleDialog.close());

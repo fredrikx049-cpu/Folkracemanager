@@ -1,0 +1,21 @@
+{
+  "feeds": [
+    {
+      "name": "Google Nyheter – Norrköping",
+      "url": "https://news.google.com/rss/search?q=Norrk%C3%B6ping&hl=sv&gl=SE&ceid=SE:sv",
+      "category": "Norrköping"
+    },
+    {
+      "name": "Google Nyheter – Linköping",
+      "url": "https://news.google.com/rss/search?q=Link%C3%B6ping&hl=sv&gl=SE&ceid=SE:sv",
+      "category": "Linköping"
+    },
+    {
+      "name": "Google Nyheter – Östergötland",
+      "url": "https://news.google.com/rss/search?q=%C3%96sterg%C3%B6tland&hl=sv&gl=SE&ceid=SE:sv",
+      "category": "Östergötland"
+    }
+  ],
+  "max_items_per_feed": 4,
+  "max_total_items": 10
+}
