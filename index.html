@@ -1,37 +1,111 @@
 <!doctype html>
 <html lang="sv">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#080b16" />
-  <title>Nova Motion AI</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Östergötland Nyheter – en gratis, mobilanpassad lokal nyhetstidning.">
+  <title>Östergötland Nyheter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="glow glow-a"></div><div class="glow glow-b"></div>
-  <header><div class="brand"><span class="logo">N</span><div><strong>Nova Motion</strong><small>AI VIDEO STUDIO</small></div></div><span id="apiBadge" class="badge">Kontrollerar API…</span></header>
-  <main>
-    <section class="hero"><span class="eyebrow">TEXT + BILD → VIDEO</span><h1>Skapa reklamvideor direkt från mobilen.</h1><p>Skriv vad videon ska säga, lägg till en offentlig bildlänk och låt Nova Motion rendera en färdig MP4.</p></section>
-    <section class="creator card">
-      <label for="prompt">Beskriv videon</label>
-      <textarea id="prompt" maxlength="600" placeholder="Exempel: Kraftfull vattenpump för hem och trädgård. Automatisk drift, hög prestanda och enkel installation. Kontakta oss idag!"></textarea>
-      <div class="counter"><span id="promptCount">0</span>/600</div>
-      <label for="imageUrl">Bildlänk <em>valfritt</em></label>
-      <input id="imageUrl" type="url" inputmode="url" placeholder="https://.../produktbild.jpg" />
-      <p class="hint">Bilden måste vara offentligt åtkomlig. Utan bild skapas en textvideo.</p>
-      <div class="options">
-        <div><label>Format</label><div class="segmented" id="formatGroup"><button class="active" data-value="9:16">9:16</button><button data-value="16:9">16:9</button><button data-value="1:1">1:1</button></div></div>
-        <div><label>Längd</label><div class="segmented" id="durationGroup"><button data-value="5">5 s</button><button class="active" data-value="10">10 s</button><button data-value="15">15 s</button></div></div>
-      </div>
-      <label class="toggle"><input id="voiceover" type="checkbox" checked /><span></span><div><strong>Svensk AI-röst</strong><small>Läser upp videobeskrivningen</small></div></label>
-      <button id="createBtn" class="primary"><span>✦</span> Skapa video</button>
-      <div id="status" class="status hidden"><div class="statusTop"><strong id="statusTitle">Förbereder video…</strong><span id="statusPercent">0%</span></div><div class="progress"><i id="progressBar"></i></div><p id="statusText">Skickar projektet säkert till renderingsmotorn.</p></div>
-      <div id="result" class="result hidden"><video id="videoPlayer" controls playsinline></video><div class="resultActions"><a id="downloadLink" class="primary" target="_blank" rel="noopener">Öppna MP4</a><button id="newBtn" class="secondary">Skapa en ny</button></div></div>
-      <div id="error" class="error hidden"></div>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Öppna meny">☰</button>
+    <a class="brand" href="#top" aria-label="Startsida">
+      <span class="brand-mark">ÖN</span>
+      <span class="brand-text">Östergötland Nyheter</span>
+    </a>
+    <button class="icon-btn" id="searchBtn" aria-label="Sök">⌕</button>
+  </header>
+
+  <nav class="category-nav" id="categoryNav" aria-label="Kategorier">
+    <button class="active" data-category="Alla">Senaste</button>
+    <button data-category="Norrköping">Norrköping</button>
+    <button data-category="Linköping">Linköping</button>
+    <button data-category="Sport">Sport</button>
+    <button data-category="Kultur">Kultur</button>
+    <button data-category="Näringsliv">Näringsliv</button>
+  </nav>
+
+  <main id="top">
+    <section class="breaking" id="breaking">
+      <span class="breaking-label">JUST NU</span>
+      <span id="breakingText">Lokal nyhetsbevakning – gratis för alla läsare.</span>
     </section>
-    <section class="library"><div class="sectionHead"><div><span class="eyebrow">LOKALT BIBLIOTEK</span><h2>Mina senaste projekt</h2></div><button id="clearBtn" class="textBtn">Rensa</button></div><div id="history" class="history"></div></section>
+
+    <section class="hero-grid" id="heroGrid"></section>
+
+    <section class="section-head">
+      <div>
+        <p class="eyebrow">LOKALT</p>
+        <h1>Senaste nytt</h1>
+      </div>
+      <span id="articleCount"></span>
+    </section>
+
+    <section class="article-grid" id="articleGrid"></section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">GRATIS NYHETSBREV</p>
+        <h2>Dagens viktigaste lokala nyheter</h2>
+        <p>Få en kort sammanfattning direkt i mejlen.</p>
+      </div>
+      <form id="newsletterForm">
+        <input type="email" id="email" placeholder="din@email.se" required>
+        <button type="submit">Prenumerera</button>
+      </form>
+      <p class="form-message" id="formMessage"></p>
+    </section>
+
+    <section class="about">
+      <h2>Om tidningen</h2>
+      <p>Detta är en fristående demo för en gratis lokal nyhetstidning. Allt innehåll i demon är exempeltext och ska ersättas med egna, kontrollerade artiklar före publicering.</p>
+    </section>
   </main>
-  <footer>Nova Motion AI · API-nyckeln stannar på servern</footer>
-  <script src="/app.js" defer></script>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Meny</strong>
+      <button class="icon-btn" id="closeMenu" aria-label="Stäng meny">×</button>
+    </div>
+    <a href="#top">Startsida</a>
+    <a href="#senaste">Senaste nytt</a>
+    <a href="#om">Om oss</a>
+    <a href="admin.html">Redaktion</a>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <dialog id="searchDialog">
+    <form method="dialog" class="search-box">
+      <button class="dialog-close" value="cancel" aria-label="Stäng">×</button>
+      <label for="searchInput">Sök i tidningen</label>
+      <input id="searchInput" type="search" placeholder="Skriv ett sökord…">
+      <div id="searchResults"></div>
+    </form>
+  </dialog>
+
+  <dialog id="articleDialog">
+    <article class="article-view">
+      <button class="dialog-close" id="closeArticle" aria-label="Stäng">×</button>
+      <p class="eyebrow" id="articleCategory"></p>
+      <h1 id="articleTitle"></h1>
+      <p class="lead" id="articleLead"></p>
+      <div class="article-meta" id="articleMeta"></div>
+      <img id="articleImage" alt="">
+      <div class="article-body" id="articleBody"></div>
+    </article>
+  </dialog>
+
+  <footer>
+    <strong>Östergötland Nyheter</strong>
+    <p>En gratis lokal tidning – byggd för mobil och GitHub Pages.</p>
+    <p class="fineprint">© <span id="year"></span> • Demo</p>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

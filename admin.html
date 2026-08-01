@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redaktion – Östergötland Nyheter</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin{max-width:900px;margin:auto;padding:24px 14px 70px}
+    .admin h1{font-family:Georgia,serif;font-size:40px}
+    .admin-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+    .admin textarea{width:100%;min-height:420px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-size:13px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .admin-actions button,.admin-actions a{border:0;border-radius:9px;padding:12px 15px;font-weight:800;text-decoration:none}
+    .primary{background:var(--accent);color:#fff}.secondary{background:#e2e8f0;color:var(--ink)}
+    .notice{color:#475569;line-height:1.55}
+  </style>
+</head>
+<body>
+  <div class="admin">
+    <a href="index.html">← Till tidningen</a>
+    <h1>Redaktion</h1>
+    <div class="admin-panel">
+      <p class="notice">Här kan du ändra demoartiklarna direkt i webbläsaren. De sparas bara på din egen enhet. För en riktig redaktion behövs senare en databas och inloggning.</p>
+      <textarea id="jsonEditor"></textarea>
+      <div class="admin-actions">
+        <button class="primary" id="saveBtn">Spara på denna enhet</button>
+        <button class="secondary" id="resetBtn">Återställ demo</button>
+        <button class="secondary" id="downloadBtn">Hämta JSON</button>
+      </div>
+      <p id="message"></p>
+    </div>
+  </div>
+  <script src="articles.js"></script>
+  <script>
+    const editor = document.getElementById("jsonEditor");
+    const message = document.getElementById("message");
+    editor.value = JSON.stringify(getArticles(), null, 2);
+
+    document.getElementById("saveBtn").onclick = () => {
+      try {
+        const data = JSON.parse(editor.value);
+        if (!Array.isArray(data)) throw new Error("JSON måste vara en lista.");
+        localStorage.setItem("on_articles", JSON.stringify(data));
+        message.textContent = "Sparat. Öppna startsidan för att se ändringarna.";
+      } catch (error) {
+        message.textContent = "Fel: " + error.message;
+      }
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      localStorage.removeItem("on_articles");
+      editor.value = JSON.stringify(DEFAULT_ARTICLES, null, 2);
+      message.textContent = "Demon är återställd.";
+    };
+    document.getElementById("downloadBtn").onclick = () => {
+      try {
+        const data = JSON.parse(editor.value);
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "articles.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (error) {
+        message.textContent = "Ogiltig JSON.";
+      }
+    };
+  </script>
+</body>
+</html>
