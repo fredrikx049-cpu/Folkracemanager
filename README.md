@@ -52,11 +52,11 @@ länka läsaren till originalartikeln.
 
 ### Aktivera
 
-1. Skapa en Gemini API-nyckel i Google AI Studio.
+1. Skapa en Groq API-nyckel i Groq Console.
 2. Öppna GitHub-repot.
 3. Gå till **Settings → Secrets and variables → Actions**.
 4. Välj **New repository secret**.
-5. Namn: `GEMINI_API_KEY`.
+5. Namn: `GROQ_API_KEY`.
 6. Klistra in nyckeln och spara.
 7. Gå till **Actions → Uppdatera AI-nyheter → Run workflow**.
 8. Vänta tills körningen får en grön bock.
